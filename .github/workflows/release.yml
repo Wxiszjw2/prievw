@@ -15,6 +15,9 @@ jobs:
     steps:
       - name: Checkout tagged source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - name: Create Release and attach .deb
         uses: softprops/action-gh-release@v2
