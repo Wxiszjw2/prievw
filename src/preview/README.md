@@ -191,6 +191,36 @@ Geser dari bawah ke atas → **File Gallery** berisi kartu file campuran. Ada to
 | Drag slider transparansi | Mengubah tingkat kejernihan langsung. |
 | Scroll satu jari | Menggulir halaman atau kode. |
 
+### 4.8 Scrolling mulus — mouse, touchpad, dan touchscreen
+
+Semua perangkat input akhirnya masuk ke satu jalur yang sama: **`ui::ScrollEvent`**. Event ini membawa `deltaX` / `deltaY` (pergeseran dalam pixel logis), `value120X` / `value120Y` (klik roda mouse dalam satuan 1/120 klik), `precise` (true untuk touchpad/axis continuous), `stop` (penanda gestur selesai), `modifiers`, dan `time` dari clock kompositor. Karena satu jalur, perilakunya konsisten di semua mode tampilan.
+
+| Input | Cara kerja di aplikasi |
+| :--- | :--- |
+| **Roda mouse** | Satu klik = 120 unit (`value120Y`). Scroller mengubahnya menjadi langkah pixel (`wheelPixelsPer120`) dan menggulir per langkah — cocok untuk PDF dan kode. Roda mouse tidak memicu kinetic scrolling, jadi berhenti tepat saat roda berhenti. `Shift` + roda menukar sumbu menjadi gulir horizontal (`Scroller::handleScroll`). |
+| **Touchpad** | Dua jari menghasilkan `precise = true`; delta mengikuti jari satu banding satu. Scroller melakukan **resampling/interpolasi** antar sampel waktu dan **prediksi ringan** untuk mengompensasi latency, sehingga hasilnya terasa halus bukan "loncat-loncat". Saat jari diangkat, kompositor mengirim `stop`, lalu **kinetic scrolling** mengambil alih. |
+| **Kinetic / flick** | Kecepatan dihitung dengan least-squares dari beberapa sampel terakhir (bukan hanya interval terakhir), lalu dibatasi antara **40–6000 px/s** (`minimumFlickSpeed` / `maximumFlickSpeed`) dan diredam bertahap. Hasilnya: geser cepat → halaman terus meluncur sebentar lalu berhenti halus; geser pelan → langsung berhenti. |
+| **Touchscreen** | Satu jari menggulir: `Window::handleTouchMotion` mengubah pergerakan jari menjadi `ScrollEvent` dengan `precise = true` dan faktor `g_touchScrollSpeed` (dapat diatur 0,25–2,0). Saat jari diangkat, event `stop` dikirim supaya kinetic scrolling lanjut. Dua jari untuk pinch → `GestureEvent` (`PinchBegin` / `PinchUpdate` / `PinchEnd`). Long-press hanya aktif bila jari tidak bergerak, jadi tidak konflik dengan scroll. |
+
+Perilaku per mode:
+
+- **PDF & Office:** scroll biasa → `ScrollView::scroll` (gulir halus + kinetic). `Ctrl` + scroll → zoom mengikuti posisi kursor: `1,25^(−value120/120)` per klik roda atau `1,006^(−deltaY)` untuk touchpad. Zoom yang sedang beranimasi dihentikan lebih dulu supaya anchor tidak "menarik" tampilan.
+- **Kode & teks:** sama seperti PDF — scroll biasa menggulir, `Ctrl` + scroll zoom 0,4×–5×, pinch juga zoom.
+- **Foto:** scroll horizontal presisi terkumpul sampai `kSwipeDistance` lalu memicu pindah foto (`onSwipe`). Kalau gambar sedang di-zoom, scroll ditangani `ZoomableImageView` untuk pan/zoom. `Ctrl` + wheel zoom.
+- **Video:** scroll biasa diteruskan ke induk; `Ctrl` + scroll zoom video; pinch untuk pan/zoom.
+- **Laci galeri:** di tepi bawah, `ScrollEvent` presisi dengan `deltaY` positif (jari digeser ke atas) menyeret laci; event `stop` memutuskan terbuka atau tertutup.
+
+Keamanan/stabilitas: tidak ada polling sibuk — kinetic berjalan lewat animasi yang terikat clock frame; kecepatan dibatasi; `stop` selalu menutup gestur; timer dan callback tidak bertambah saat idle.
+
+Contoh:
+
+```text
+Touchpad: geser dua jari ke atas  → halaman PDF meluncur, lalu berhenti halus
+Mouse:    klik roda ke bawah      → PDF turun satu langkah, berhenti tepat
+Layar:    geser satu jari ke atas → galeri bawah ikut terangkat, lepas → terbuka
+Ctrl+wheel di atas kode           → zoom teks mengikuti posisi kursor
+```
+
 ---
 
 ## 5. Format yang didukung
@@ -213,6 +243,7 @@ Geser dari bawah ke atas → **File Gallery** berisi kartu file campuran. Ada to
 | Buka file | `Ctrl+O` |
 | Salin gambar / teks terpilih | `Ctrl+C` |
 | Pilih semua teks | `Ctrl+A` |
+| Gulir halus | roda mouse, dua jari di touchpad, atau satu jari di layar sentuh (lihat §4.8) |
 | Pin / lepas pin | `Ctrl+Shift+T` |
 | Tambah transparansi | `Ctrl+]` |
 | Kurangi transparansi | `Ctrl+[` |
