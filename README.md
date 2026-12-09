@@ -3,7 +3,7 @@
 **One window for your photos, videos, PDF, Word, PowerPoint, and source code.**
 Pin it on top, make it see-through, and keep your reference in view while you work.
 
-![Miyoru Preview showing a PDF with the pin and transparency buttons](docs/screenshots/document-reader.png)
+![Miyoru Preview welcome screen: drop a file here or click Open](docs/screenshots/welcome.png)
 
 | | |
 | :--- | :--- |
@@ -73,6 +73,12 @@ Your eyes make one short glance at the reference and return to your task. No spl
 
 ## 3. Screenshots
 
+### Welcome screen
+
+When you start the app without a file, you can drop files onto the window or click **Open…**.
+
+![Welcome screen with a drop area](docs/screenshots/welcome.png)
+
 ### Documents (PDF, Word, PowerPoint)
 
 The top bar has close, minimize, reload, page list, file name with page number, zoom, gallery, **pin**, and **transparency**.
@@ -106,12 +112,6 @@ Click the transparency button in the header to open this panel.
 Swipe up from the bottom edge, or press `Alt+G`. The shelf shows the files you added. **Clear** empties the list, **+ Add Files** adds more, and `×` closes the shelf.
 
 ![File Gallery drawer with file cards](docs/screenshots/file-gallery.png)
-
-### Welcome screen
-
-When you start the app without a file, you can drop files onto the window or click **Open…**.
-
-![Welcome screen with a drop area](docs/screenshots/welcome.png)
 
 ---
 
