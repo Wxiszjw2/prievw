@@ -11,8 +11,7 @@ Provides: cutefish-preview
 Replaces: cutefish-preview
 Conflicts: cutefish-preview
 Homepage: https://github.com/Wxiszjw2/prievw
-Description: Miyoru Preview - penampil foto, video, dokumen, dan kode
+Description: Miyoru Preview 1.0 - penampil foto, video, dokumen, dan kode
  Satu aplikasi untuk membuka gambar, video, PDF, Word, PowerPoint, dan
- kode sumber di Miyoru OS. Fitur Miyoru OS: jendela pin selalu di atas,
- transparansi, laci galeri dari bawah, sidebar thumbnail, dan gesture sentuh.
- Bawaan upstream jauh lebih terbatas.
+ kode sumber. Fitur utama: jendela pin selalu di atas, transparansi,
+ laci galeri dari bawah, sidebar thumbnail, dan gesture sentuh.
