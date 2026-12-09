@@ -2,7 +2,7 @@
 
 **Versi aplikasi:** `1.0` · **Paket rilis:** `miyoru-preview 1.0-1+miyoru1` · **Perintah:** `miyoru-preview` · **Lisensi:** BSD-3-Clause
 
-Unduh `.deb`: [`miyoru-preview_1.0-1+miyoru1_amd64.deb`](dist/miyoru-preview_1.0-1+miyoru1_amd64.deb)
+Unduh `.deb`: **[GitHub Releases — v1.0](https://github.com/Wxiszjw2/prievw/releases/latest)** · [unduh langsung](https://github.com/Wxiszjw2/prievw/releases/download/v1.0/miyoru-preview_1.0-1%2Bmiyoru1_amd64.deb) · [file di repo](dist/miyoru-preview_1.0-1%2Bmiyoru1_amd64.deb)
 
 ---
 
@@ -246,6 +246,7 @@ Geser dari bawah ke atas → **File Gallery** berisi kartu file campuran. Ada to
 ## 7. Instalasi `.deb`
 
 ```bash
+wget 'https://github.com/Wxiszjw2/prievw/releases/download/v1.0/miyoru-preview_1.0-1%2Bmiyoru1_amd64.deb'
 sudo apt install ./miyoru-preview_1.0-1+miyoru1_amd64.deb
 ```
 
