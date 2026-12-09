@@ -3,7 +3,7 @@
 **One window for your photos, videos, PDF, Word, PowerPoint, and source code.**
 Pin it on top, make it see-through, and keep your reference in view while you work.
 
-![Miyoru Preview welcome screen: drop a file here or click Open](docs/screenshots/welcome.png)
+![Miyoru Preview showing a PDF with the pin and transparency buttons](docs/screenshots/document-reader.png)
 
 | | |
 | :--- | :--- |
