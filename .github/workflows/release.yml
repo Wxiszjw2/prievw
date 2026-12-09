@@ -12,19 +12,22 @@ jobs:
   release:
     name: Attach Miyoru Preview .deb to Release
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Checkout tagged source
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
+      - name: Download .deb from tagged commit
+        run: |
+          curl -fL --retry 3 -o miyoru-preview.deb \
+            "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/dist/miyoru-preview_1.0-1%2Bmiyoru1_amd64.deb"
+          ls -lh miyoru-preview.deb
 
-      - name: Create Release and attach .deb
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*.deb
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          body: |
-            Miyoru Preview 1.0 — paket `miyoru-preview_1.0-1+miyoru1_amd64.deb`.
-            Lampiran `.deb` siap dipasang dengan `sudo apt install ./miyoru-preview_1.0-1+miyoru1_amd64.deb`.
+      - name: Create or update Release with .deb attached
+        run: |
+          TAG="${{ github.ref_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" miyoru-preview.deb --clobber
+          else
+            gh release create "$TAG" miyoru-preview.deb \
+              --title "Miyoru Preview 1.0" \
+              --notes "Miyoru Preview 1.0 — paket miyoru-preview_1.0-1+miyoru1_amd64.deb. Pasang dengan: sudo apt install ./miyoru-preview_1.0-1+miyoru1_amd64.deb"
+          fi
