@@ -16,7 +16,7 @@ jobs:
       - name: Download .deb from tagged commit
         run: |
           curl -fL --retry 3 -o miyoru-preview.deb \
-            "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/dist/miyoru-preview_1.0-1%2Bmiyoru1_amd64.deb"
+            "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/dist/miyoru-preview_1.0-1%2Bmiyoru1_amd64.deb"
           ls -lh miyoru-preview.deb
 
       - name: Create Release and upload .deb via API

@@ -105,6 +105,28 @@ Geser dari bawah ke atas → **File Gallery** berisi kartu file campuran. Ada to
 
 ![Laci File Gallery berisi kumpulan file campuran](docs/screenshots/file-gallery.png)
 
+### 3.5 Bukti aplikasi ini menampilkan file pemrograman
+
+Screenshot ini menunjukkan file **`xio_usb.py`** (Python) benar-benar dibuka di Miyoru Preview — bukan di editor teks lain. Terlihat jelas:
+
+- nomor baris di sisi kiri (20–50),
+- **pewarnaan sintaks** untuk `class`, `def`, `self`, `if`, `try`, `except`, string, angka, dan komentar,
+- isi kode asli tetap terbaca utuh, termasuk `serial.Serial(...)`, `time.sleep(...)`, dan blok `try/except`.
+
+Dengan mesin yang sama, file **C/C++** (`.c`, `.cpp`, `.h`, `.hpp`), Java, JavaScript/TypeScript, Rust, Go, HTML, JSON, YAML, SQL, dan puluhan format lain tampil dengan cara yang sama. Jadi ini bukan sekadar penampil foto/PDF — aplikasi ini memang bisa dipakai untuk membaca kode pemrograman.
+
+![Bukti Miyoru Preview membuka file Python xio_usb.py dengan pewarnaan sintaks dan nomor baris](docs/screenshots/code-viewer.png)
+
+### 3.6 Panel Always on Top, transparansi, dan ukuran jendela
+
+Klik ikon transparansi di header untuk membuka panel ini:
+
+- **Always on Top** — sakelar untuk mengunci jendela tetap di atas aplikasi lain.
+- **Window Transparency** — slider 25%–100%, preset 30% / 50% / 75% / 100%, serta pintasan `Ctrl+[` / `Ctrl+]`.
+- **Window Size** — tombol `−` / `+` bertahap, preset **Mini / Medium / Large**, atau drag sudut jendela.
+
+![Panel Always on Top, Window Transparency, dan Window Size](docs/screenshots/floating-panel.png)
+
 ---
 
 ## 4. Fitur lengkap
