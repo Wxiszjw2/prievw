@@ -45,9 +45,9 @@ Aplikasi ini juga mendukung **layar sentuh**: geser dua jari untuk pindah foto, 
 
 ### Contoh 3 — Membuka Word atau PowerPoint tanpa ribet
 
-1. Buka `laporan.docx`. Converter C++ internal (`libzip` + `libxml2` + Cairo) langsung bekerja — tidak membuka jendela LibreOffice, tidak ada proses luar yang berat.
+1. Buka `laporan.docx`. Converter C++ internal (`libzip` + `libxml2` + Cairo) langsung bekerja — tanpa aplikasi luar dan tanpa proses tambahan yang berat.
 2. Hasilnya disimpan di cache dokumen dengan nama `<hash>.pdf`. Buka file yang sama lagi → langsung tampil dari cache.
-3. Untuk `.doc` dan `.ppt` lama, aplikasi mencoba LibreOffice headless di profil sementara dengan batas waktu 20 detik. Jika tidak tersedia, parser OLE2/MS-CFB internal yang dipakai.
+3. Untuk `.doc` dan `.ppt` lama, parser OLE2/MS-CFB internal yang dipakai, tanpa aplikasi luar.
 4. Setelah menjadi PDF, semua fitur PDF bisa dipakai: zoom petak, pencarian, salin teks, sidebar, dan tautan yang bisa diklik.
 
 ### Contoh 4 — Membaca kode Python / C dengan nyaman
@@ -126,8 +126,8 @@ Geser dari bawah ke atas → **File Gallery** berisi kartu file campuran. Ada to
 
 | Fitur | Fungsi |
 | :--- | :--- |
-| Konversi format modern | `.docx`, `.pptx`, `.xlsx`, `.odt`, `.odp`, `.ods`, `.rtf` dikonversi oleh converter C++ internal (`libzip`, `libxml2`, `cairo-pdf`, `fontconfig`) tanpa proses luar; LibreOffice hanya cadangan. |
-| Konversi format lama | `.doc` / `.ppt`: LibreOffice headless di profil temp, timeout 20 detik; fallback parser OLE2/MS-CFB internal. |
+| Konversi format modern | `.docx`, `.pptx`, `.xlsx`, `.odt`, `.odp`, `.ods`, `.rtf` dikonversi oleh converter C++ internal (`libzip`, `libxml2`, `cairo-pdf`, `fontconfig`) tanpa proses luar. |
+| Konversi format lama | `.doc` / `.ppt`: parser OLE2/MS-CFB internal, tanpa aplikasi luar. |
 | Cache dokumen | Hasil disimpan di subfolder dokumen di `~/.cache/` sebagai `<hash>.pdf`. Kunci: path kanonik, ukuran, mtime, versi converter — file berubah → konversi ulang. |
 | Render petak | Halaman dirender asynchronous dalam petak `512 × 512` device pixel dengan anggaran LRU `128 MiB`. Petak terlihat didahulukan, lalu sabuk prefetch setengah layar. Saat zoom, petak lama diskalakan sampai petak tajam tiba. |
 | PDF terenkripsi | Dialog kata sandi muncul inline. |
@@ -267,11 +267,10 @@ sudo dpkg -i miyoru-preview_1.0-1+miyoru1_amd64.deb
 sudo apt --fix-broken install   # hanya bila ada dependensi kurang
 ```
 
-Dependensi opsional:
+Dependensi opsional (hanya untuk pemutaran video):
 
 ```bash
 sudo apt install libmpv2                                  # pemutaran video
-sudo apt install libreoffice-writer libreoffice-impress   # fallback DOC/PPT lama
 ```
 
 Cek setelah install:
