@@ -1,0 +1,9 @@
+miyoru-preview (1.0-1+miyoru1) stable; urgency=medium
+
+  * Miyoru Preview application version 1.0.
+  * Built from the installed binary with the version string adjusted
+    (md5 c85ec392239eccd707bc241a17a0f2ea).
+  * Features: pin/floating, transparency, bottom gallery, PDF/Office, code,
+    video, thumbnail sidebar, touchscreen gestures, and smooth scrolling.
+
+ -- Wxiszjw2 <354479977+Wxiszjw2@users.noreply.github.com>  Wed, 09 Dec 2026 07:30:00 +0700

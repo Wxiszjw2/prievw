@@ -1,0 +1,56 @@
+name: Release .deb
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Attach Miyoru Preview .deb to Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download .deb from tagged commit
+        run: |
+          curl -fL --retry 3 -o miyoru-preview.deb \
+            "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/dist/miyoru-preview_1.0-1%2Bmiyoru1_amd64.deb"
+          ls -lh miyoru-preview.deb
+
+      - name: Create Release and upload .deb via API
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const tag = context.ref.replace('refs/tags/', '');
+            const assetName = 'miyoru-preview_1.0-1+miyoru1_amd64.deb';
+            let release;
+            try {
+              release = (await github.rest.repos.getReleaseByTag({ owner, repo, tag })).data;
+              const old = (await github.rest.repos.listReleaseAssets({ owner, repo, release_id: release.id })).data
+                .filter(a => a.name === assetName);
+              for (const a of old) {
+                await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: a.id });
+              }
+            } catch (e) {
+              release = (await github.rest.repos.createRelease({
+                owner,
+                repo,
+                tag_name: tag,
+                name: 'Miyoru Preview 1.0',
+                body: 'Miyoru Preview 1.0 — pasang dengan: sudo apt install ./' + assetName
+              })).data;
+            }
+            await github.rest.repos.uploadReleaseAsset({
+              owner,
+              repo,
+              release_id: release.id,
+              name: assetName,
+              headers: { 'content-type': 'application/octet-stream' },
+              data: fs.readFileSync('miyoru-preview.deb')
+            });
+            core.info('Uploaded ' + assetName + ' to release ' + tag);

@@ -1,0 +1,14 @@
+Package: miyoru-preview
+Version: 1.0-1+miyoru1
+Section: graphics
+Priority: optional
+Architecture: amd64
+Maintainer: Wxiszjw2 <orievw2@gmail.com>
+Installed-Size: 2148
+Depends: cutefish-framework (>= 1.0~git20261129151902.c738f9b), cutefish-toolkit (>= 1.0~git20261201062301.bf10ed9), libc6 (>= 2.38), libcairo2 (>= 1.2.4), libfontconfig1 (>= 2.12.6), libgcc-s1 (>= 3.0), libicu76 (>= 76.1-1~), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 14), libxml2 (>= 2.7.4), libzip5 (>= 0.10)
+Recommends: libmpv2, libreoffice-writer, libreoffice-impress
+Homepage: https://github.com/Wxiszjw2/prievw
+Description: Miyoru Preview 1.0 - photo, video, document and code viewer
+ One application for images, videos, PDF, Word, PowerPoint, and source code.
+ Key features: always-on-top pin, adjustable transparency, bottom gallery
+ drawer, thumbnail sidebar, and touchscreen gestures.

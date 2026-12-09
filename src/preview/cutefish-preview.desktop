@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Name=Miyoru Preview
+Name[id]=Pratinjau Miyoru
+Comment=View images, code, PDF, DOC, PPT, and videos
+Comment[id]=Lihat foto, kode, PDF, DOC, PPT, dan video dalam satu aplikasi
+Exec=miyoru-preview %F
+Icon=miyoru-preview
+Terminal=false
+Type=Application
+Categories=Graphics;Viewer;Office;Development;AudioVideo;
+Keywords=Image;Picture;Photo;Viewer;PDF;DOC;DOCX;PPT;PPTX;Code;Python;C++;C#;Video;Player;Document;
+MimeType=image/png;image/apng;image/jpeg;image/gif;image/webp;image/bmp;image/svg+xml;image/svg+xml-compressed;image/tiff;image/heif;image/avif;image/jxl;image/vnd.microsoft.icon;image/x-tga;image/x-portable-pixmap;image/x-portable-graymap;image/x-portable-bitmap;image/x-xbitmap;image/x-icns;application/pdf;application/msword;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-powerpoint;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.spreadsheet;application/rtf;text/rtf;text/plain;text/x-python;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-csharp;text/x-java;text/javascript;application/javascript;application/x-typescript;text/x-go;text/x-rust;text/x-shellscript;text/markdown;text/html;text/css;application/json;application/xml;application/x-matroska;video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/x-flv;video/mpeg;video/ogg;video/x-ms-wmv;video/3gpp;video/mp2t;text/yaml;
+StartupNotify=true
